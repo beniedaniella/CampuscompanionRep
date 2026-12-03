@@ -11,7 +11,7 @@ import { RestorePanel } from "@/components/cc/RestorePanel";
 import { useSettings, saveSettings, type AppSettings } from "@/lib/settings";
 import { exportCSV, exportJSON, exportZIP, APP_VERSION } from "@/lib/backup";
 import { loadDemo, removeDemo, countDemo } from "@/lib/demo";
-import { db, stamp, touch } from "@/lib/db";
+import { db, stamp } from "@/lib/db";
 import { fmtSize } from "@/lib/actions";
 import { cn, publicAsset } from "@/lib/utils";
 

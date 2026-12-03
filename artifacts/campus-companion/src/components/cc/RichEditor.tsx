@@ -146,7 +146,7 @@ export function RichEditor({ initial, onSave, onStateChange, placeholder }: { in
       document.removeEventListener("visibilitychange", onHide);
       void flush();
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
   if (!editor) return <div className="min-h-[50vh] animate-pulse rounded-xl bg-muted" />;
   return (
     <div className="rounded-2xl border border-border bg-card shadow-soft">

@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "pnpm run typecheck && vite build --config vite.config.ts",
-    "build:static": "vite build --config vite.config.ts",
+    "build": "pnpm run typecheck && vite build --config vite.config.ts && node scripts/verify-static-build.mjs",
+    "build:static": "vite build --config vite.config.ts && node scripts/verify-static-build.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "preview": "vite preview --config vite.config.ts --host 0.0.0.0",
     "lint": "eslint .",

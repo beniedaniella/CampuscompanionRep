@@ -164,7 +164,7 @@ function Home() {
           )}
         </Section>
 
-        <Section title={<span className="flex items-center gap-2"><CalendarDays className="size-5 text-primary" />Cours du jour</span>} action={<Button size="sm" variant="ghost" asChild><Link to="/agenda">Agenda</Link></Button>}>
+        <Section title={<span className="flex items-center gap-2"><CalendarDays className="size-5 text-primary" />Cours du jour</span>} action={<Button size="sm" variant="ghost" asChild><Link to="/agenda" search={{ view: undefined }}>Agenda</Link></Button>}>
           {todayEvents.length ? (
             <ul className="grid gap-2">
               {todayEvents.map((o) => (

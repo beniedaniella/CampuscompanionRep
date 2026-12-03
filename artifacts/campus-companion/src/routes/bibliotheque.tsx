@@ -29,7 +29,7 @@ export const Route = createFileRoute("/bibliotheque")({
 
 function Bibliotheque() {
   const search = Route.useSearch();
-  const docs = useLiveQuery(() => db.documents.toArray(), [], [] as DocumentItem[]) ?? [];
+  const docs = useLiveQuery(() => db.documents.toArray(), [], [] as DocumentItem[]);
   const subjects = useSubjects();
   const chapters = useChapters();
   const [q, setQ] = useState(search.q);

@@ -118,6 +118,6 @@ table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #
 img{max-width:100%;height:auto;break-inside:avoid}code,pre{font-family:ui-monospace,monospace;background:#f3f3f7;border-radius:4px}pre{padding:8px;white-space:pre-wrap}
 mark{background:#fde68a}ul[data-type=taskList]{list-style:none;padding-left:4px}h1,h2,h3{break-after:avoid}
 @media print{body{margin:0;max-width:none}}
-</style></head><body><h1>${esc(title)}</h1><ul class="meta">${meta.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>${html}<script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script></body></html>`);
+</style></head><body><h1>${esc(title)}</h1><ul class="meta">${meta.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>${html}<script>window.onload=()=>{setTimeout(()=>window.print(),300)}</script></body></html>`);
   w.document.close();
 }

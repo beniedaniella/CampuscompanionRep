@@ -263,10 +263,7 @@ export class CampusDB extends Dexie {
         grades: "id, subjectId, date, examId",
       })
       .upgrade(async (tx) => {
-        const [events, exams] = await Promise.all([
-          tx.table("events").toArray(),
-          tx.table("exams").toArray(),
-        ]);
+        const events = await tx.table("events").toArray();
         const eventTitles = new Map(
           events.map((event: { id: string; title: string }) => [event.id, event.title]),
         );

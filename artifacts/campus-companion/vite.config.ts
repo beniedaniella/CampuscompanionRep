@@ -1,10 +1,11 @@
-import { fileURLToPath, URL } from "node:url";
+import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const base = process.env.VITE_BASE_PATH || process.env.BASE_PATH || "/";
+const projectRoot = process.cwd();
 const staticRoutes = [
   "agenda",
   "cours",
@@ -21,32 +22,35 @@ function staticRouteDocuments(): Plugin {
   return {
     name: "campus-companion-static-route-documents",
     apply: "build",
-    generateBundle(_options, bundle) {
-      const index = bundle["index.html"];
-      if (!index || index.type !== "asset") {
-        throw new Error("Le build statique doit contenir index.html.");
-      }
+    generateBundle: {
+      order: "post",
+      handler(_options, bundle) {
+        const index = bundle["index.html"];
+        if (!index || index.type !== "asset") {
+          throw new Error("Le build statique doit contenir index.html.");
+        }
 
-      const html =
-        typeof index.source === "string"
-          ? index.source
-          : Buffer.from(index.source).toString("utf8");
+        const html =
+          typeof index.source === "string"
+            ? index.source
+            : Buffer.from(index.source).toString("utf8");
 
-      for (const route of staticRoutes) {
-        this.emitFile({
-          type: "asset",
-          fileName: `${route}/index.html`,
-          source: html,
-        });
-      }
-      this.emitFile({ type: "asset", fileName: "404.html", source: html });
+        for (const route of staticRoutes) {
+          this.emitFile({
+            type: "asset",
+            fileName: `${route}/index.html`,
+            source: html,
+          });
+        }
+        this.emitFile({ type: "asset", fileName: "404.html", source: html });
+      },
     },
   };
 }
 
 export default defineConfig({
   base,
-  root: fileURLToPath(new URL(".", import.meta.url)),
+  root: projectRoot,
   plugins: [
     react(),
     tailwindcss(),
@@ -90,7 +94,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@": resolve(projectRoot, "src"),
     },
     dedupe: ["react", "react-dom"],
   },

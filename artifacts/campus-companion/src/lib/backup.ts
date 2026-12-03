@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { db, DATA_TABLES, stamp, newExam, type Attachment, type DataTable } from "./db";
+import { db, DATA_TABLES, stamp, type Attachment, type DataTable } from "./db";
 import { today } from "./dates";
 import { isLegacyBackup, convertLegacy, type LegacyState } from "./legacy";
 import { getSettings, type AppSettings } from "./settings";
@@ -27,7 +27,11 @@ export async function collectData(): Promise<BackupFile> {
     appVersion: APP_VERSION,
     exportedAt: new Date().toISOString(),
     tables,
-    attachments: atts.map(({ blob: _b, ...rest }) => rest),
+    attachments: atts.map((attachment) => {
+      const copy = { ...attachment } as Partial<Attachment>;
+      delete copy.blob;
+      return copy as Omit<Attachment, "blob">;
+    }),
   };
 }
 

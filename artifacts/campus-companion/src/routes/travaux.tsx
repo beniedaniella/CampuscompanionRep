@@ -37,7 +37,6 @@ function Travaux() {
   const [dlg, setDlg] = useState<{ open: boolean; task?: Task | undefined }>({ open: false });
   const [type, setType] = useState("");
   const [status, setStatus] = useState("open");
-  const t = today();
   const list = tasks
     .filter((x) => !type || x.type === type)
     .filter((x) => view === "kanban" || status === "all" || (status === "open" ? x.status !== "done" : x.status === status))

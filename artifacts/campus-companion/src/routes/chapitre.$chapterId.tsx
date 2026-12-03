@@ -5,7 +5,6 @@ import { ArrowLeft, CalendarClock, Check, Clock, FileDown, FileText, Paperclip, 
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Section, EmptyState, Pill, Field, Dot } from "@/components/cc/ui";

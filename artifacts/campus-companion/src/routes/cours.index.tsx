@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { PageHeader, Section, EmptyState, Dot, Pill, ProgressBar } from "@/components/cc/ui";
 import { SubjectDialog } from "@/components/cc/forms";
 import { useChapters, useSubjects } from "@/hooks/use-data";
-import { db, statusLabel } from "@/lib/db";
+import { db, statusLabel, type Semester } from "@/lib/db";
 
 export const Route = createFileRoute("/cours/")({
   head: () => ({
@@ -32,7 +32,7 @@ function snippet(text: string, q: string) {
 function Courses() {
   const subjects = useSubjects();
   const chapters = useChapters();
-  const semesters = useLiveQuery(() => db.semesters.toArray(), []) ?? [];
+  const semesters = useLiveQuery(() => db.semesters.toArray(), [], [] as Semester[]);
   const years = useLiveQuery(() => db.academicYears.toArray(), []) ?? [];
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
